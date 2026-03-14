@@ -1,0 +1,26 @@
+{
+  "services": {
+    "app": {
+      "type": "app",
+      "build": {
+        "type": "dockerfile"
+      },
+      "ports": [
+        {
+          "containerPort": 8000
+        }
+      ],
+      "env": {
+        "DATABASE_URL": "postgresql://lido:lido@postgres:5432/lido",
+        "APP_NAME": "Lido EasyPanel Postgres"
+      }
+    },
+    "postgres": {
+      "type": "postgres",
+      "version": "16",
+      "database": "lido",
+      "username": "lido",
+      "password": "lido"
+    }
+  }
+}

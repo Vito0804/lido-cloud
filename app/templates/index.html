@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>{{ app_name }}</h1>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/admin">Admin</a>
+    <a href="/docs">API Docs</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="panel">
+    <h2>Nuova prenotazione</h2>
+    <form action="/book" method="post" class="form-grid">
+      <label>Cliente
+        <input name="customer_name" list="customers" required>
+        <datalist id="customers">
+          {% for c in customers %}
+          <option value="{{ c.name }}">{{ c.email }}</option>
+          {% endfor %}
+        </datalist>
+      </label>
+
+      <label>Struttura
+        <select name="structure_code">
+          <optgroup label="Ombrelloni">
+            {% for s in umbrellas %}
+            <option value="{{ s.code }}">{{ s.code }} - {{ s.zone }} - {{ s.status }}</option>
+            {% endfor %}
+          </optgroup>
+          <optgroup label="Cabine">
+            {% for s in cabins %}
+            <option value="{{ s.code }}">{{ s.code }} - {{ s.zone }} - {{ s.status }}</option>
+            {% endfor %}
+          </optgroup>
+          <optgroup label="Parcheggi">
+            {% for s in parking %}
+            <option value="{{ s.code }}">{{ s.code }} - {{ s.zone }} - {{ s.status }}</option>
+            {% endfor %}
+          </optgroup>
+        </select>
+      </label>
+
+      <label>Tipo
+        <select name="booking_type">
+          <option value="daily">Giornaliera</option>
+          <option value="weekly">Settimanale</option>
+          <option value="monthly">Mensile</option>
+        </select>
+      </label>
+
+      <button type="submit">Prenota</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Mappa ombrelloni demo</h2>
+    <div class="map">
+      {% for s in umbrellas %}
+      <div class="spot {% if s.status != 'available' %}occupied{% endif %}">{{ s.code }}</div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2>Ultime prenotazioni</h2>
+      <table>
+        <thead><tr><th>Cliente</th><th>Struttura</th><th>Tipo</th><th>Stato</th><th>QR</th></tr></thead>
+        <tbody>
+        {% for b in bookings %}
+          <tr>
+            <td>{{ b.customer_name }}</td>
+            <td>{{ b.structure_code }}</td>
+            <td>{{ b.booking_type }}</td>
+            <td>{{ b.status }}</td>
+            <td><a href="{{ b.qr_path }}" target="_blank">Apri</a></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5">Nessuna prenotazione</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>Eventi demo</h2>
+      <ul class="simple-list">
+        {% for e in events %}
+        <li>{{ e.name }} - {{ e.date }} - {{ e.price }}€</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>
